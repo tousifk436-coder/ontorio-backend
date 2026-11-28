@@ -1,95 +1,98 @@
-import puppeteer from "puppeteer";
-import path from "path";
-import { fileURLToPath } from "url";
-import fs from "fs";
+import puppeteer from 'puppeteer';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import fs from 'fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function generateCertificatePDF(data) {
   const browser = await puppeteer.launch({
-    headless: "new",
+    headless: 'new',
     args: [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-dev-shm-usage",
-      "--disable-accelerated-2d-canvas",
-      "--no-first-run",
-      "--no-zygote",
-      "--disable-gpu",
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-accelerated-2d-canvas',
+      '--no-first-run',
+      '--no-zygote',
+      '--disable-gpu'
     ],
-    executablePath:
-      process.env.CHROME_BIN ||
-      process.env.PUPPETEER_EXECUTABLE_PATH ||
-      undefined,
+    executablePath: process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH || undefined
   });
 
   try {
     const page = await browser.newPage();
-
+    
     // Set viewport to match certificate dimensions
     await page.setViewport({
       width: 1200,
       height: 900,
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 2
     });
 
     // Try multiple possible paths for images (checks backend-local paths first for standalone deployment)
     const possibleLogoPaths = [
-      path.join(__dirname, "images", "logo.png"), // backend/images/logo.png (standalone)
-      path.join(__dirname, "assets", "logo.png"), // backend/assets/logo.png (standalone)
-      path.join(__dirname, "logo.png"), // backend/logo.png (standalone)
-      path.join(__dirname, "..", "src", "logo.png"), // ../src/logo.png (monorepo)
-      path.join(__dirname, "templates", "logo.png"), // backend/templates/logo.png
+      path.join(__dirname, 'images', 'logo.png'),        // backend/images/logo.png (standalone)
+      path.join(__dirname, 'assets', 'logo.png'),        // backend/assets/logo.png (standalone)
+      path.join(__dirname, 'logo.png'),                  // backend/logo.png (standalone)
+      path.join(__dirname, '..', 'src', 'logo.png'),     // ../src/logo.png (monorepo)
+      path.join(__dirname, 'templates', 'logo.png')      // backend/templates/logo.png
     ];
-
+    
     const possibleSignaturePaths = [
-      path.join(__dirname, "images", "signature.png"), // backend/images/signature.png (standalone)
-      path.join(__dirname, "assets", "signature.png"), // backend/assets/signature.png (standalone)
-      path.join(__dirname, "signature.png"), // backend/signature.png (standalone)
-      path.join(__dirname, "..", "src", "signature.png"), // ../src/signature.png (monorepo)
-      path.join(__dirname, "templates", "signature.png"), // backend/templates/signature.png
+      path.join(__dirname, 'images', 'signature.png'),   // backend/images/signature.png (standalone)
+      path.join(__dirname, 'assets', 'signature.png'),   // backend/assets/signature.png (standalone)
+      path.join(__dirname, 'signature.png'),             // backend/signature.png (standalone)
+      path.join(__dirname, '..', 'src', 'signature.png'),// ../src/signature.png (monorepo)
+      path.join(__dirname, 'templates', 'signature.png') // backend/templates/signature.png
     ];
-
-    let logoBase64 = "";
-    let signatureBase64 = "";
-
+    
+    let logoBase64 = '';
+    let signatureBase64 = '';
+    
     // Find and load logo
-    const logoPath = possibleLogoPaths.find((p) => fs.existsSync(p));
+    const logoPath = possibleLogoPaths.find(p => fs.existsSync(p));
     if (logoPath) {
       const logoBuffer = fs.readFileSync(logoPath);
-      logoBase64 = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+      logoBase64 = `data:image/png;base64,${logoBuffer.toString('base64')}`;
     }
-
+    
     // Find and load signature
-    const signaturePath = possibleSignaturePaths.find((p) => fs.existsSync(p));
+    const signaturePath = possibleSignaturePaths.find(p => fs.existsSync(p));
     if (signaturePath) {
       const signatureBuffer = fs.readFileSync(signaturePath);
-      signatureBase64 = `data:image/png;base64,${signatureBuffer.toString("base64")}`;
+      signatureBase64 = `data:image/png;base64,${signatureBuffer.toString('base64')}`;
     }
 
     // Generate HTML from your Certificate template
     const html = generateCertificateHTML(data, logoBase64, signatureBase64);
-
-    await page.setContent(html, { waitUntil: "networkidle0" });
-
+    
+    await page.setContent(html, { 
+      waitUntil: 'domcontentloaded', // Faster than networkidle0
+      timeout: 60000 // Increase timeout to 60 seconds for slow servers
+    });
+    
+    // Wait for fonts to load
+    await page.waitForTimeout(2000);
+    
     // Generate PDF with exact dimensions, no margins
     const pdf = await page.pdf({
-      width: "1123px",
-      height: "854px",
+      width: '1123px',
+      height: '854px',
       printBackground: true,
       margin: {
         top: 0,
         right: 0,
         bottom: 0,
-        left: 0,
+        left: 0
       },
-      preferCSSPageSize: false,
+      preferCSSPageSize: false
     });
-
+    
     return pdf;
   } catch (error) {
-    console.error("Error generating certificate PDF:", error);
+    console.error('Error generating certificate PDF:', error);
     throw error;
   } finally {
     await browser.close();
@@ -98,65 +101,68 @@ export async function generateCertificatePDF(data) {
 
 export async function generateTranscriptPDF(data) {
   const browser = await puppeteer.launch({
-    headless: "new",
+    headless: 'new',
     args: [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-dev-shm-usage",
-      "--disable-accelerated-2d-canvas",
-      "--no-first-run",
-      "--no-zygote",
-      "--disable-gpu",
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-accelerated-2d-canvas',
+      '--no-first-run',
+      '--no-zygote',
+      '--disable-gpu'
     ],
-    executablePath:
-      process.env.CHROME_BIN ||
-      process.env.PUPPETEER_EXECUTABLE_PATH ||
-      undefined,
+    executablePath: process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH || undefined
   });
 
   try {
     const page = await browser.newPage();
-
+    
     // Set viewport to match transcript dimensions
     await page.setViewport({
       width: 1200,
       height: 950,
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 2
     });
 
     // Try multiple possible paths for transcript logo (checks backend-local paths first for standalone deployment)
     const possibleLogotPaths = [
-      path.join(__dirname, "images", "logot.png"), // backend/images/logot.png (standalone)
-      path.join(__dirname, "assets", "logot.png"), // backend/assets/logot.png (standalone)
-      path.join(__dirname, "logot.png"), // backend/logot.png (standalone)
-      path.join(__dirname, "..", "src", "logot.png"), // ../src/logot.png (monorepo)
-      path.join(__dirname, "templates", "logot.png"), // backend/templates/logot.png
+      path.join(__dirname, 'images', 'logot.png'),       // backend/images/logot.png (standalone)
+      path.join(__dirname, 'assets', 'logot.png'),       // backend/assets/logot.png (standalone)
+      path.join(__dirname, 'logot.png'),                 // backend/logot.png (standalone)
+      path.join(__dirname, '..', 'src', 'logot.png'),    // ../src/logot.png (monorepo)
+      path.join(__dirname, 'templates', 'logot.png')     // backend/templates/logot.png
     ];
-
-    let logotBase64 = "";
-
-    const logotPath = possibleLogotPaths.find((p) => fs.existsSync(p));
+    
+    let logotBase64 = '';
+    
+    const logotPath = possibleLogotPaths.find(p => fs.existsSync(p));
     if (logotPath) {
-      logotBase64 = `data:image/png;base64,${fs.readFileSync(logotPath).toString("base64")}`;
+      logotBase64 = `data:image/png;base64,${fs.readFileSync(logotPath).toString('base64')}`;
     }
 
     // Generate HTML from your Transcript template
     const html = generateTranscriptHTML(data, logotBase64);
-
-    await page.setContent(html, { waitUntil: "networkidle0" });
-
+    
+    await page.setContent(html, { 
+      waitUntil: 'domcontentloaded', // Faster than networkidle0
+      timeout: 60000 // Increase timeout to 60 seconds for slow servers
+    });
+    
+    // Wait for fonts to load
+    await page.waitForTimeout(2000);
+    
     // Generate PDF with exact dimensions, no margins
     const pdf = await page.pdf({
-      width: "1122px",
-      height: "850px",
+      width: '1122px',
+      height: '850px',
       printBackground: true,
       margin: {
         top: 0,
         right: 0,
         bottom: 0,
-        left: 0,
+        left: 0
       },
-      preferCSSPageSize: false,
+      preferCSSPageSize: false
     });
 
     return pdf;
@@ -173,12 +179,12 @@ function generateCertificateHTML(data, logoBase64, signatureBase64) {
     reading = 4,
     writing = 4,
     code = "AIC312",
-    completionDate = "15/01/2026",
+    completionDate = "15/01/2026"
   } = data;
 
   // Ensure base64 images have proper data URI prefix
-  const logoSrc = logoBase64 || "";
-  const signatureSrc = signatureBase64 || "";
+  const logoSrc = logoBase64 || '';
+  const signatureSrc = signatureBase64 || '';
 
   return `
 <!DOCTYPE html>
@@ -237,7 +243,7 @@ function generateCertificateHTML(data, logoBase64, signatureBase64) {
   <div class="sheet">
     <div class="logo-block">
       <div class="logo-row">
-        ${logoSrc ? `<img src="${logoSrc}" alt="Logo" class="logo">` : ""}
+        ${logoSrc ? `<img src="${logoSrc}" alt="Logo" class="logo">` : ''}
         <span class="esl">ESL</span>
       </div>
       <div class="esl-caption">English as a Second Language</div>
@@ -286,7 +292,7 @@ function generateCertificateHTML(data, logoBase64, signatureBase64) {
     </div>
     <div class="code">Code: ${code}</div>
 
-    ${signatureSrc ? `<img src="${signatureSrc}" alt="Signature" class="signature">` : ""}
+    ${signatureSrc ? `<img src="${signatureSrc}" alt="Signature" class="signature">` : ''}
     <div class="principal-label">PRINCIPAL</div>
 
     <div class="date">${completionDate}</div>
@@ -305,50 +311,26 @@ function generateTranscriptHTML(data, logotBase64) {
     studentNumber = "AIC-314",
     gender = "M",
     dateOfIssue = "15/01/2026",
-    dob = { year: "1994", month: "03", day: "18" },
+    dob = { year: "1994", month: "03", day: "18" }
   } = data;
 
   // Calculate course dates based on date of issue (DD/MM/YYYY)
-  const [day, month, year] = dateOfIssue.split("/").map((num) => parseInt(num));
-
+  const [day, month, year] = dateOfIssue.split('/').map(num => parseInt(num));
+  
   function calculateCourseDate(monthsBack) {
     const date = new Date(year, month - 1); // month is 0-indexed in JS Date
     date.setMonth(date.getMonth() - monthsBack);
     return {
       year: date.getFullYear(),
-      month: String(date.getMonth() + 1).padStart(2, "0"),
+      month: String(date.getMonth() + 1).padStart(2, '0')
     };
   }
 
   const courseRows = [
-    {
-      ...calculateCourseDate(9),
-      lvl: 1,
-      title: "English as a Second Language,ESL Level1",
-      code: "ESLAO",
-      pct: 92,
-    },
-    {
-      ...calculateCourseDate(6),
-      lvl: 2,
-      title: "English as a Second Language,ESL Level 2",
-      code: "ESLBO",
-      pct: 93,
-    },
-    {
-      ...calculateCourseDate(3),
-      lvl: 3,
-      title: "English as a Second Language,ESL Level 3",
-      code: "ESLCO",
-      pct: 90,
-    },
-    {
-      ...calculateCourseDate(0),
-      lvl: 4,
-      title: "English as a Second Language,ESL Level 4",
-      code: "ESLDO",
-      pct: 91,
-    },
+    { ...calculateCourseDate(9), lvl: 1, title: "English as a Second Language,ESL Level1", code: "ESLAO", pct: 92 },
+    { ...calculateCourseDate(6), lvl: 2, title: "English as a Second Language,ESL Level 2", code: "ESLBO", pct: 93 },
+    { ...calculateCourseDate(3), lvl: 3, title: "English as a Second Language,ESL Level 3", code: "ESLCO", pct: 90 },
+    { ...calculateCourseDate(0), lvl: 4, title: "English as a Second Language,ESL Level 4", code: "ESLDO", pct: 91 }
   ];
 
   return `
@@ -474,10 +456,9 @@ function generateTranscriptHTML(data, logotBase64) {
       <div class="cell tiny" style="left: 998px; width: 84px; top: 24px; text-align: center;">Note</div>
 
       <!-- Course rows -->
-      ${courseRows
-        .map((r, i) => {
-          const t = 56 + i * 28;
-          return `
+      ${courseRows.map((r, i) => {
+        const t = 56 + i * 28;
+        return `
           <div class="cell val" style="left: 12px; top: ${t}px;">${r.year}</div>
           <div class="cell val" style="left: 78px; top: ${t}px;">${r.month}</div>
           <div class="cell" style="left: 105px; width: 70px; top: ${t + 2}px; text-align: center; font-size: 11px; font-weight: 400;">${r.lvl}</div>
@@ -487,8 +468,7 @@ function generateTranscriptHTML(data, logotBase64) {
           <div class="cell" style="left: 848px; width: 70px; top: ${t + 2}px; text-align: center; font-size: 11px; font-weight: 400;">1.00</div>
           <div class="cell" style="left: 918px; width: 80px; top: ${t + 2}px; text-align: center; font-size: 12px; font-weight: 400;">X</div>
         `;
-        })
-        .join("")}
+      }).join('')}
       
       <div class="cell" style="left: 175px; width: 540px; top: 320px; text-align: center; font-size: 11px; font-weight: 400;">
         *** Last Official Entry / Fin du relevé de notes ***
@@ -540,7 +520,7 @@ function generateTranscriptHTML(data, logotBase64) {
       <div class="cell tiny" style="left: 570px; top: 17px; font-size: 8px;">Year</div>
       <div class="cell" style="left: 566px; top: 28px; font-size: 11px; font-weight: 400;">${year}</div>
       <div class="cell tiny" style="left: 618px; top: 17px; font-size: 8px;">Month</div>
-      <div class="cell" style="left: 618px; top: 28px; font-size: 12px; font-weight: 400;">${String(month).padStart(2, "0")}</div>
+      <div class="cell" style="left: 618px; top: 28px; font-size: 12px; font-weight: 400;">${String(month).padStart(2, '0')}</div>
       <div class="cell" style="left: 666px; top: 4px; bottom: 0; border-left: 4px solid #111;"></div>
       <div class="cell" style="left: 678px; top: 6px; font-size: 11px; font-weight: 400;">Authorization</div>
       <div class="cell" style="left: 780px; top: 16px; font-size: 13px; font-weight: 400;">Dr. Rashida Suleman</div>
