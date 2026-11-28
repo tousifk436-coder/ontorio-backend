@@ -30,14 +30,17 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
 
-# Copy package files
+# Copy package files first
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install --production
+RUN npm install
 
 # Copy application code
 COPY . .
+
+# Make sure images folder exists
+RUN mkdir -p images
 
 # Expose port
 EXPOSE 5000
