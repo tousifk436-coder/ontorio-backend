@@ -6,7 +6,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import Certificate from './models/Certificate.js';
 import Transcript from './models/Transcript.js';
-import { generateCertificatePDF, generateTranscriptPDF } from './pdfGenerator.js';
+import OntarioTranscript from './models/OntarioTranscript.js';
+import { generateCertificatePDF, generateTranscriptPDF, generateOntarioTranscriptPDF } from './pdfGenerator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,6 +21,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve static files
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 app.use('/frontend', express.static(path.join(__dirname, '..', 'frontend')));
 app.use('/src', express.static(path.join(__dirname, '..', 'src')));
@@ -122,6 +124,50 @@ app.delete('/api/transcripts/:id', async (req, res) => {
   }
 });
 
+// Ontario Transcript Routes
+app.post('/api/ontario-transcripts', async (req, res) => {
+  try {
+    const ontarioTranscript = new OntarioTranscript(req.body);
+    await ontarioTranscript.save();
+    res.status(201).json({ success: true, data: ontarioTranscript });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+app.get('/api/ontario-transcripts', async (req, res) => {
+  try {
+    const ontarioTranscripts = await OntarioTranscript.find().sort({ createdAt: -1 });
+    res.json({ success: true, data: ontarioTranscripts });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+app.get('/api/ontario-transcripts/:id', async (req, res) => {
+  try {
+    const ontarioTranscript = await OntarioTranscript.findById(req.params.id);
+    if (!ontarioTranscript) {
+      return res.status(404).json({ success: false, error: 'Ontario Transcript not found' });
+    }
+    res.json({ success: true, data: ontarioTranscript });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+app.delete('/api/ontario-transcripts/:id', async (req, res) => {
+  try {
+    const ontarioTranscript = await OntarioTranscript.findByIdAndDelete(req.params.id);
+    if (!ontarioTranscript) {
+      return res.status(404).json({ success: false, error: 'Ontario Transcript not found' });
+    }
+    res.json({ success: true, message: 'Ontario Transcript deleted' });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // PDF Generation Routes
 app.get('/api/certificates/:id/pdf', async (req, res) => {
   console.log('\n========================================');
@@ -175,6 +221,24 @@ app.get('/api/transcripts/:id/pdf', async (req, res) => {
     res.send(pdf);
   } catch (error) {
     console.error('PDF Generation Error:', error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+app.get('/api/ontario-transcripts/:id/pdf', async (req, res) => {
+  try {
+    const ontarioTranscript = await OntarioTranscript.findById(req.params.id);
+    if (!ontarioTranscript) {
+      return res.status(404).json({ success: false, error: 'Ontario Transcript not found' });
+    }
+
+    const pdf = await generateOntarioTranscriptPDF(ontarioTranscript);
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename=ontario-transcript-${ontarioTranscript.surname}-${ontarioTranscript.givenName}.pdf`);
+    res.send(pdf);
+  } catch (error) {
+    console.error('Ontario Transcript PDF Generation Error:', error);
     res.status(500).json({ success: false, error: error.message });
   }
 });
