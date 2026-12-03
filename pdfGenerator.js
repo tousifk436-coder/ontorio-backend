@@ -406,8 +406,8 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
     courses = [],
   } = data;
 
-  // Ensure student number has AIC_ prefix
-  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
+  // Ensure student number has AIC- prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC-${studentNumber}`;
 
   // Parse date of issue (DD/MM/YYYY)
   const [issueDay, issueMonth, issueYear] = dateOfIssue
@@ -747,8 +747,8 @@ function generateTranscriptHTML(data, logotBase64) {
     dob = { year: "1994", month: "03", day: "18" },
   } = data;
 
-  // Ensure student number has AIC_ prefix
-  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
+  // Ensure student number has AIC- prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC-${studentNumber}`;
 
   // Calculate course dates based on date of issue (DD/MM/YYYY)
   const [day, month, year] = dateOfIssue.split("/").map((num) => parseInt(num));

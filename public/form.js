@@ -86,7 +86,7 @@ document.getElementById('transcriptForm').addEventListener('submit', async (e) =
         if (result.success) {
             showMessage('Transcript submitted successfully!', 'success');
             e.target.reset();
-            document.getElementById('studentNumber').value = 'AIC_';
+            document.getElementById('studentNumber').value = 'AIC-';
         } else {
             showMessage('Error: ' + result.error, 'error');
         }
@@ -124,15 +124,15 @@ document.getElementById('code').addEventListener('input', (e) => {
     e.target.value = value;
 });
 
-// Auto-format student number field (AIC_ + numbers)
+// Auto-format student number field (AIC- + numbers)
 document.getElementById('studentNumber').addEventListener('input', (e) => {
     let value = e.target.value.toUpperCase();
     
-    // Keep only AIC_ and numbers
-    if (!value.startsWith('AIC_')) {
-        value = 'AIC_' + value.replace(/[^0-9]/g, '');
+    // Keep only AIC- and numbers
+    if (!value.startsWith('AIC-')) {
+        value = 'AIC-' + value.replace(/[^0-9]/g, '');
     } else {
-        value = 'AIC_' + value.substring(4).replace(/[^0-9]/g, '');
+        value = 'AIC-' + value.substring(4).replace(/[^0-9]/g, '');
     }
     
     e.target.value = value;

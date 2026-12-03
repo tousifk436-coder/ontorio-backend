@@ -90,8 +90,8 @@ export default function Transcript({
   // Date of Entry = first (earliest) course date
   const dateOfEntry = rows.length > 0 ? rows[0] : { y: 2025, m: '04' };
   
-  // Ensure student number has AIC_ prefix
-  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
+  // Ensure student number has AIC- prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC-${studentNumber}`;
   return (
     <div
       style={{
