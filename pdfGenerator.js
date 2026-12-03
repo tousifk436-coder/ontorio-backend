@@ -504,14 +504,14 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
   ).length;
   const totalCompulsory = 13 + compulsoryCourseCredits; // 13 equivalent compulsory + course compulsory
 
-  // Date of Entry = first (earliest) course date
+  // Date of Entry = first (earliest) course date (first element in array)
   const entryYear =
     finalCourses.length > 0
-      ? String(finalCourses[finalCourses.length - 1].year)
+      ? String(finalCourses[0].year)
       : dateOfEntry?.year || "2024";
   const entryMonth =
     finalCourses.length > 0
-      ? finalCourses[finalCourses.length - 1].month
+      ? finalCourses[0].month
       : dateOfEntry?.month || "11";
   const entryDay = dateOfEntry?.day || "01";
 
@@ -604,10 +604,10 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
       <div class="cell tiny" style="left: 890px; top: 8px;">Date of Entry</div>
       <div class="cell tiny" style="left: 910px; top: 17px; font-size: 8px;">Year</div>
       <div class="cell" style="left: 910px; top: 28px; font-size: 13px; font-weight: normal;">${entryYear}</div>
-      <div class="cell tiny" style="left: 978px; top: 12px; font-size: 8px;">Month</div>
-      <div class="cell" style="left: 978px; top: 22px; font-size: 13px; font-weight: 400;">${entryMonth}</div>
+      <div class="cell tiny" style="left: 978px; top: 17px; font-size: 8px;">Month</div>
+      <div class="cell" style="left: 978px; top: 28px; font-size: 13px; font-weight: 400;">${entryMonth}</div>
       <div class="cell tiny" style="left: 1030px; top: 17px; font-size: 8px;">Day</div>
-      <div class="cell" style="left: 1030px; top: 22px; font-size: 13px; font-weight: 400;">${entryDay}</div>
+      <div class="cell" style="left: 1030px; top: 28px; font-size: 13px; font-weight: 400;">${entryDay}</div>
     </div>
 
     <!-- Main table -->
