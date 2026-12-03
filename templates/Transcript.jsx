@@ -86,6 +86,12 @@ export default function Transcript({
 }) {
   // Calculate rows based on date of issue
   const rows = calculateCourseDates(dateOfIssue);
+  
+  // Date of Entry = first (earliest) course date
+  const dateOfEntry = rows.length > 0 ? rows[0] : { y: 2025, m: '04' };
+  
+  // Ensure student number has AIC_ prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
   return (
     <div
       style={{
@@ -205,7 +211,7 @@ export default function Transcript({
             Surname
           </div>
           <div style={cell({ left: 12, top: 20, ...val, fontWeight: 700 })}>
-            {surname}
+            {surname.toUpperCase()}
           </div>
           <div style={cell({ left: 240, top: 3, ...tiny })}>Given Name</div>
           <div
@@ -218,7 +224,7 @@ export default function Transcript({
               fontSize: 12,
             })}
           >
-            {givenName}
+            {givenName.toUpperCase()}
           </div>
           <div style={cell({ left: 496, top: 3, ...tiny, fontWeight: 700 })}>
             OEN/MIN
@@ -244,7 +250,7 @@ export default function Transcript({
               fontSize: 16,
             })}
           >
-            {studentNumber}
+            {formattedStudentNumber}
           </div>
           <div style={cell({ left: 850, top: 3, ...tiny })}>Gender</div>
           <div style={cell({ left: 857, top: 24, ...val, fontWeight: 700 })}>
@@ -357,25 +363,28 @@ export default function Transcript({
               fontWeight: "normal",
             })}
           >
-            2025
+            {dateOfEntry.y}
           </div>
-          <div style={cell({ left: 978, top: 12, ...tiny, fontSize: 8 })}>
+          <div style={cell({ left: 978, top: 17, ...tiny, fontSize: 8 })}>
             Month
           </div>
           <div
             style={cell({
               left: 978,
-              top: 22,
+              top: 28,
               fontSize: 13,
               fontWeight: 400,
             })}
           >
-            04
+            {dateOfEntry.m}
+          </div>
+          <div style={cell({ left: 1030, top: 17, ...tiny, fontSize: 8 })}>
+            Day
           </div>
           <div
             style={cell({
               left: 1030,
-              top: 22,
+              top: 28,
               fontSize: 13,
               fontWeight: 400,
             })}

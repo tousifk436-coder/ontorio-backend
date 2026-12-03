@@ -406,6 +406,9 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
     courses = [],
   } = data;
 
+  // Ensure student number has AIC_ prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
+
   // Parse date of issue (DD/MM/YYYY)
   const [issueDay, issueMonth, issueYear] = dateOfIssue
     .split("/")
@@ -501,14 +504,14 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
   ).length;
   const totalCompulsory = 13 + compulsoryCourseCredits; // 13 equivalent compulsory + course compulsory
 
-  // Date of Entry = first course date (auto-filled from first course)
+  // Date of Entry = first (earliest) course date
   const entryYear =
     finalCourses.length > 0
-      ? String(finalCourses[0].year)
+      ? String(finalCourses[finalCourses.length - 1].year)
       : dateOfEntry?.year || "2024";
   const entryMonth =
     finalCourses.length > 0
-      ? finalCourses[0].month
+      ? finalCourses[finalCourses.length - 1].month
       : dateOfEntry?.month || "11";
   const entryDay = dateOfEntry?.day || "01";
 
@@ -564,16 +567,16 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
     <!-- Student box -->
     <div class="cell B" style="left: 34px; top: 66px; width: 1068px; height: 52px;">
       <div class="cell tiny" style="left: 24px; top: 3px; font-weight: 700;">Surname</div>
-      <div class="cell val" style="left: 12px; top: 20px; font-weight: 700;">${surname}</div>
+      <div class="cell val" style="left: 12px; top: 20px; font-weight: 700;">${surname.toUpperCase()}</div>
 
       <div class="cell tiny" style="left: 240px; top: 3px;">Given Name</div>
-      <div class="cell" style="left: 233px; top: 18px; font-family: Arial, sans-serif; font-weight: 700; font-size: 12px;">${givenName}</div>
+      <div class="cell" style="left: 233px; top: 18px; font-family: Arial, sans-serif; font-weight: 700; font-size: 12px;">${givenName.toUpperCase()}</div>
 
       <div class="cell tiny" style="left: 496px; top: 3px; font-weight: 700;">OEN/MIN</div>
       <div class="cell val" style="left: 467px; top: 18px; font-weight: 700; font-size: 17px;">${oenMin}</div>
 
       <div class="cell tiny" style="left: 673px; top: 3px;">Student Number</div>
-      <div class="cell val" style="left: 672px; top: 20px; font-weight: 700; font-size: 16px;">${studentNumber}</div>
+      <div class="cell val" style="left: 672px; top: 20px; font-weight: 700; font-size: 16px;">${formattedStudentNumber}</div>
 
       <div class="cell tiny" style="left: 850px; top: 3px;">Gender</div>
       <div class="cell val" style="left: 857px; top: 24px; font-weight: 700;">${gender}</div>
@@ -603,6 +606,7 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
       <div class="cell" style="left: 910px; top: 28px; font-size: 13px; font-weight: normal;">${entryYear}</div>
       <div class="cell tiny" style="left: 978px; top: 12px; font-size: 8px;">Month</div>
       <div class="cell" style="left: 978px; top: 22px; font-size: 13px; font-weight: 400;">${entryMonth}</div>
+      <div class="cell tiny" style="left: 1030px; top: 17px; font-size: 8px;">Day</div>
       <div class="cell" style="left: 1030px; top: 22px; font-size: 13px; font-weight: 400;">${entryDay}</div>
     </div>
 
@@ -743,6 +747,9 @@ function generateTranscriptHTML(data, logotBase64) {
     dob = { year: "1994", month: "03", day: "18" },
   } = data;
 
+  // Ensure student number has AIC_ prefix
+  const formattedStudentNumber = studentNumber.startsWith('AIC') ? studentNumber : `AIC_${studentNumber}`;
+
   // Calculate course dates based on date of issue (DD/MM/YYYY)
   const [day, month, year] = dateOfIssue.split("/").map((num) => parseInt(num));
 
@@ -785,6 +792,9 @@ function generateTranscriptHTML(data, logotBase64) {
       pct: 91,
     },
   ];
+
+  // Date of Entry = first (earliest) course date
+  const dateOfEntry = courseRows.length > 0 ? courseRows[0] : { year: 2025, month: '04' };
 
   return `
 <!DOCTYPE html>
@@ -838,16 +848,16 @@ function generateTranscriptHTML(data, logotBase64) {
     <!-- Student box -->
     <div class="cell B" style="left: 34px; top: 66px; width: 1068px; height: 52px;">
       <div class="cell tiny" style="left: 24px; top: 3px; font-weight: 700;">Surname</div>
-      <div class="cell val" style="left: 12px; top: 20px; font-weight: 700;">${surname}</div>
+      <div class="cell val" style="left: 12px; top: 20px; font-weight: 700;">${surname.toUpperCase()}</div>
       
       <div class="cell tiny" style="left: 240px; top: 3px;">Given Name</div>
-      <div class="cell" style="left: 233px; top: 18px; font-family: Arial, sans-serif; font-weight: 700; font-size: 12px;">${givenName}</div>
+      <div class="cell" style="left: 233px; top: 18px; font-family: Arial, sans-serif; font-weight: 700; font-size: 12px;">${givenName.toUpperCase()}</div>
       
       <div class="cell tiny" style="left: 496px; top: 3px; font-weight: 700;">OEN/MIN</div>
       <div class="cell val" style="left: 467px; top: 18px; font-weight: 700; font-size: 17px;">${oenMin}</div>
       
       <div class="cell tiny" style="left: 673px; top: 3px;">Student Number</div>
-      <div class="cell val" style="left: 672px; top: 20px; font-weight: 700; font-size: 16px;">${studentNumber}</div>
+      <div class="cell val" style="left: 672px; top: 20px; font-weight: 700; font-size: 16px;">${formattedStudentNumber}</div>
       
       <div class="cell tiny" style="left: 850px; top: 3px;">Gender</div>
       <div class="cell val" style="left: 857px; top: 24px; font-weight: 700;">${gender}</div>
@@ -874,10 +884,11 @@ function generateTranscriptHTML(data, logotBase64) {
       
       <div class="cell tiny" style="left: 890px; top: 8px;">Date of Entry</div>
       <div class="cell tiny" style="left: 910px; top: 17px; font-size: 8px;">Year</div>
-      <div class="cell" style="left: 910px; top: 28px; font-size: 13px; font-weight: normal;">2025</div>
-      <div class="cell tiny" style="left: 978px; top: 12px; font-size: 8px;">Month</div>
-      <div class="cell" style="left: 978px; top: 22px; font-size: 13px; font-weight: 400;">04</div>
-      <div class="cell" style="left: 1030px; top: 22px; font-size: 13px; font-weight: 400;">01</div>
+      <div class="cell" style="left: 910px; top: 28px; font-size: 13px; font-weight: normal;">${dateOfEntry.year}</div>
+      <div class="cell tiny" style="left: 978px; top: 17px; font-size: 8px;">Month</div>
+      <div class="cell" style="left: 978px; top: 28px; font-size: 13px; font-weight: 400;">${dateOfEntry.month}</div>
+      <div class="cell tiny" style="left: 1030px; top: 17px; font-size: 8px;">Day</div>
+      <div class="cell" style="left: 1030px; top: 28px; font-size: 13px; font-weight: 400;">01</div>
     </div>
 
     <!-- Main table -->

@@ -86,6 +86,7 @@ document.getElementById('transcriptForm').addEventListener('submit', async (e) =
         if (result.success) {
             showMessage('Transcript submitted successfully!', 'success');
             e.target.reset();
+            document.getElementById('studentNumber').value = 'AIC_';
         } else {
             showMessage('Error: ' + result.error, 'error');
         }
@@ -118,6 +119,20 @@ document.getElementById('code').addEventListener('input', (e) => {
     // Limit to AIC + 3 digits
     if (value.length > 6) {
         value = value.substring(0, 6);
+    }
+    
+    e.target.value = value;
+});
+
+// Auto-format student number field (AIC_ + numbers)
+document.getElementById('studentNumber').addEventListener('input', (e) => {
+    let value = e.target.value.toUpperCase();
+    
+    // Keep only AIC_ and numbers
+    if (!value.startsWith('AIC_')) {
+        value = 'AIC_' + value.replace(/[^0-9]/g, '');
+    } else {
+        value = 'AIC_' + value.substring(4).replace(/[^0-9]/g, '');
     }
     
     e.target.value = value;
