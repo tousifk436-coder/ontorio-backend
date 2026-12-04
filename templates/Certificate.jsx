@@ -131,10 +131,10 @@ const styles = {
   /* Header */
   logoBlock: { position: "absolute", left: 62, top: 80, width: 290 },
   logoRow: { display: "flex", alignItems: "center", gap: 6 },
-  logo: { width: 110, height: "auto", display: "block" },
+  logo: { width: 135, height: "auto", display: "block" },
   esl: {
     fontFamily: serif,
-    fontSize: 92,
+    fontSize: 80,
     fontWeight: 400,
     lineHeight: 1,
     letterSpacing: 1,
@@ -142,9 +142,9 @@ const styles = {
   },
   eslCaption: {
     fontFamily: serif,
-    fontSize: 19,
+    fontSize: 18,
     marginTop: 2,
-    marginLeft: 16,
+    marginLeft: 14,
     color: "#222",
   },
   header: {

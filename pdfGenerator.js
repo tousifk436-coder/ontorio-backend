@@ -257,9 +257,9 @@ function generateCertificateHTML(data, logoBase64, signatureBase64) {
     }
     .logo-block { position: absolute; left: 62px; top: 80px; width: 290px; }
     .logo-row { display: flex; align-items: center; gap: 6px; }
-    .logo { width: 110px; height: auto; display: block; }
-    .esl { font-size: 92px; font-weight: 400; line-height: 1; letter-spacing: 1px; color: #1a1a1a; }
-    .esl-caption { font-size: 19px; margin-top: 2px; margin-left: 16px; color: #222; }
+    .logo { width: 135px; height: auto; display: block; }
+    .esl { font-size: 80px; font-weight: 400; line-height: 1; letter-spacing: 1px; color: #1a1a1a; }
+    .esl-caption { font-size: 18px; margin-top: 2px; margin-left: 14px; color: #222; }
     .header { position: absolute; left: 340px; top: 50px; width: 610px; text-align: center; }
     .school { margin: 0; font-weight: 400; font-size: 38px; line-height: 1.2; color: #1f1f1f; }
     .bsid { font-size: 23px; margin-top: 20px; color: #222; }
