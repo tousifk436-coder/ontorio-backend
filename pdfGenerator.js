@@ -256,10 +256,10 @@ function generateCertificateHTML(data, logoBase64, signatureBase64) {
       padding: 0;
     }
     .logo-block { position: absolute; left: 62px; top: 80px; width: 290px; }
-    .logo-row { display: flex; align-items: center; gap: 6px; }
-    .logo { width: 135px; height: auto; display: block; }
-    .esl { font-size: 80px; font-weight: 400; line-height: 1; letter-spacing: 1px; color: #1a1a1a; }
-    .esl-caption { font-size: 18px; margin-top: 2px; margin-left: 14px; color: #222; }
+    .logo-row { display: flex; align-items: flex-end; gap: -5px; }
+    .logo { width: 120px; height: auto; display: block; }
+    .esl { font-size: 72px; font-weight: 100; line-height: 1; letter-spacing: 1px; color: #1a1a1a; }
+    .esl-caption { font-size: 17px; margin-top: 2px; margin-left: 14px; color: #222; }
     .header { position: absolute; left: 340px; top: 50px; width: 610px; text-align: center; }
     .school { margin: 0; font-weight: 400; font-size: 38px; line-height: 1.2; color: #1f1f1f; }
     .bsid { font-size: 23px; margin-top: 20px; color: #222; }
@@ -678,30 +678,30 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
     <!-- Requirements row -->
     <div class="cell B" style="left: 34px; top: 688px; width: 1068px; height: 44px;">
       <div class="cell" style="left: 0; width: 205px; top: 4px; text-align: center; font-size: 11px; font-weight: 400;">Community Involvement</div>
-      <div class="cell" style="left: 20px; top: 20px; font-size: 11px; font-weight: 400;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;">&#10005;</span>
-        <span style="margin-right: 15px;">Completed</span>
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;"></span>
+      <div class="cell" style="left: 32px; top: 22px; font-size: 11px; font-weight: 400;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;">&#10005;</span>
+        <span style="margin-right: 10px;">Completed</span>
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;"></span>
         N/A
       </div>
       <div class="cell" style="left: 205px; top: 0; height: 100%; border-left: 4px solid #111;"></div>
       <div class="cell" style="left: 205px; width: 267px; top: 4px; text-align: center; font-size: 11px; font-weight: 400;">Provincial Secondary School Literacy Requirement</div>
-      <div class="cell" style="left: 225px; top: 22px; font-size: 11px; font-weight: 400;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;">&#10005;</span>
+      <div class="cell" style="left: 236px; top: 22px; font-size: 11px; font-weight: 400;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;">&#10005;</span>
         Successfully Completed
       </div>
-      <div class="cell" style="left: 385px; top: 20px; font-size: 11px; font-weight: 400;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;"></span>
+      <div class="cell" style="left: 395px; top: 22px; font-size: 11px; font-weight: 400;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;"></span>
         N/A
       </div>
       <div class="cell" style="left: 472px; top: 0; height: 100%; border-left: 4px solid #111;"></div>
       <div class="cell" style="left: 472px; width: 280px; top: 4px; text-align: center; font-size: 11px; font-weight: 400;">Secondary School Online Learning Requirement</div>
-      <div class="cell" style="left: 492px; top: 22px; font-size: 11px; font-weight: 400;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;">&#10005;</span>
+      <div class="cell" style="left: 505px; top: 22px; font-size: 11px; font-weight: 400;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;">&#10005;</span>
         Successfully Completed
       </div>
-      <div class="cell" style="left: 660px; top: 20px; font-size: 11px; font-weight: 400;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #000; font-size: 10px; margin-right: 6px;"></span>
+      <div class="cell" style="left: 670px; top: 22px; font-size: 11px; font-weight: 400;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1.5px solid #000; font-size: 11px; margin-right: 4px;"></span>
         N/A
       </div>
       <div class="cell" style="left: 752px; top: 0; height: 100%; border-left: 4px solid #111;"></div>
@@ -711,15 +711,15 @@ function generateOntarioTranscriptHTML(data, logotBase64) {
     <!-- Diploma row -->
     <div class="cell B" style="left: 34px; top: 732px; width: 1068px; height: 42px; border-top: none;">
       <div class="cell" style="left: 14px; top: 7px; font-size: 11px; font-weight: 400;">Diploma or Certificate</div>
-      <div class="cell" style="left: 14px; top: 24px; font-size: 12px; font-weight: 400;">Ontario Secondary School Diploma</div>
-      <div class="cell tiny" style="left: 562px; top: 7px; font-size: 8px;">Date of Issue</div>
-      <div class="cell tiny" style="left: 570px; top: 17px; font-size: 8px;">Year</div>
-      <div class="cell" style="left: 566px; top: 28px; font-size: 11px; font-weight: 400;">${issueYear}</div>
-      <div class="cell tiny" style="left: 618px; top: 17px; font-size: 8px;">Month</div>
-      <div class="cell" style="left: 618px; top: 28px; font-size: 12px; font-weight: 400;">${String(issueMonth).padStart(2, "0")}</div>
+      <div class="cell" style="left: 14px; top: 23px; font-size: 11px; font-weight: 400;">Ontario Secondary School Diploma</div>
+      <div class="cell tiny" style="left: 568px; top: 7px; font-size: 9px;">Date of Issue</div>
+      <div class="cell tiny" style="left: 574px; top: 18px; font-size: 8px;">Year</div>
+      <div class="cell" style="left: 568px; top: 27px; font-size: 11px; font-weight: 400;">${issueYear}</div>
+      <div class="cell tiny" style="left: 618px; top: 18px; font-size: 8px;">Month</div>
+      <div class="cell" style="left: 619px; top: 27px; font-size: 11px; font-weight: 400;">${String(issueMonth).padStart(2, "0")}</div>
       <div class="cell" style="left: 666px; top: 4px; bottom: 0; border-left: 4px solid #111;"></div>
-      <div class="cell" style="left: 678px; top: 6px; font-size: 11px; font-weight: 400;">Authorization</div>
-      <div class="cell" style="left: 780px; top: 16px; font-size: 13px; font-weight: 400;">Dr. Rashida Suleman</div>
+      <div class="cell" style="left: 682px; top: 10px; font-size: 10px; font-weight: 400;">Authorization</div>
+      <div class="cell" style="left: 782px; top: 20px; font-size: 12px; font-weight: 400;">Dr. Rashida Suleman</div>
     </div>
 
     <!-- Footer -->

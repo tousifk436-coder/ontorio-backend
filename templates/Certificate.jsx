@@ -130,19 +130,19 @@ const styles = {
 
   /* Header */
   logoBlock: { position: "absolute", left: 62, top: 80, width: 290 },
-  logoRow: { display: "flex", alignItems: "center", gap: 6 },
-  logo: { width: 135, height: "auto", display: "block" },
+  logoRow: { display: "flex", alignItems: "flex-end", gap: -5 },
+  logo: { width: 120, height: "auto", display: "block" },
   esl: {
     fontFamily: serif,
-    fontSize: 80,
-    fontWeight: 400,
+    fontSize: 72,
+    fontWeight: 100,
     lineHeight: 1,
     letterSpacing: 1,
     color: "#1a1a1a",
   },
   eslCaption: {
     fontFamily: serif,
-    fontSize: 18,
+    fontSize: 17,
     marginTop: 2,
     marginLeft: 14,
     color: "#222",
